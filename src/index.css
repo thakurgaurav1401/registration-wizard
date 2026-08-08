@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #16213e;
+  --ink-soft: #2c3a63;
+  --paper: #ede9df;
+  --paper-raised: #f6f3ea;
+  --line: #c9c2af;
+  --brass: #a8823c;
+  --brass-dim: #cbb488;
+  --rust: #a13d2b;
+  --rust-soft: #f3e0da;
+  --seal-green: #33684a;
+  --seal-green-soft: #dfe9e0;
+  --text: #201d18;
+  --text-muted: #6b6558;
+
+  --font-display: "Fraunces", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "IBM Plex Sans", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-image:
+    linear-gradient(var(--paper) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper) 1px, transparent 1px);
+  background-size: 100% 100%;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--brass-dim);
+}

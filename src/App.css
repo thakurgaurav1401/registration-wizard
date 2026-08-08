@@ -1,0 +1,340 @@
+.dossier {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(22, 33, 62, 0.35);
+  padding: 56px 48px 40px;
+}
+
+.dossier__tab {
+  position: absolute;
+  top: -22px;
+  left: 40px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 6px 14px 8px;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+
+.dossier__header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+}
+
+.dossier__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--rust);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.dossier__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* ---- Stamp progress (signature element) ---- */
+.stamp-trail {
+  display: flex;
+  align-items: center;
+  margin: 28px 0 6px;
+}
+
+.stamp-trail__thread {
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed var(--line);
+  margin: 0 6px;
+  position: relative;
+  top: -12px;
+}
+
+.stamp-trail__thread--done {
+  border-top: 1px dashed var(--brass);
+}
+
+.seal {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.seal--upcoming {
+  border: 1.5px dashed var(--line);
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.seal--current {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper-raised);
+  box-shadow: 0 0 0 4px var(--seal-green-soft);
+}
+
+.seal--done {
+  border: 2px solid var(--seal-green);
+  color: var(--seal-green);
+  background: var(--seal-green-soft);
+  transform: rotate(-8deg);
+}
+
+.step-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 4px 0 32px;
+}
+
+/* ---- Form fields ---- */
+.field {
+  margin-bottom: 26px;
+}
+
+.field__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  padding: 8px 4px 10px;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field__input::placeholder {
+  color: #a49d8c;
+}
+
+.field__input:focus {
+  border-bottom-color: var(--brass);
+}
+
+.field__input--error {
+  border-bottom-color: var(--rust);
+}
+
+.field__input--valid {
+  border-bottom-color: var(--seal-green);
+}
+
+.field__toggle {
+  position: absolute;
+  right: 2px;
+  top: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.field__toggle:hover {
+  color: var(--ink);
+}
+
+.field__error {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--rust);
+  margin-top: 7px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* ---- Review / receipt step ---- */
+.receipt {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 20px 22px;
+  margin-bottom: 8px;
+}
+
+.receipt__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--line);
+}
+
+.receipt__row:last-child {
+  border-bottom: none;
+}
+
+.receipt__label {
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+
+.receipt__leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  margin-bottom: 3px;
+}
+
+.receipt__value {
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- Nav ---- */
+.dossier__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1.5px solid var(--ink);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--paper);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--brass-dim);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--ink-soft);
+  color: var(--brass);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn--spacer {
+  visibility: hidden;
+}
+
+/* ---- Success ---- */
+.approval {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.approval__seal {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 3px double var(--seal-green);
+  color: var(--seal-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transform: rotate(-9deg);
+  margin-bottom: 28px;
+}
+
+.approval__seal-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.approval__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.approval__body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 380px;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+@media (max-width: 520px) {
+  .dossier {
+    padding: 44px 22px 32px;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .dossier__title {
+    font-size: 26px;
+  }
+}
